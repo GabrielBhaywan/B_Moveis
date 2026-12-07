@@ -1,0 +1,113 @@
+.stores-section {
+  background: var(--color-white);
+}
+
+.stores-section__title {
+  margin-top: 0.65rem;
+}
+
+.stores-section__lead {
+  max-width: 44ch;
+  color: var(--color-slate);
+  font-size: 0.95rem;
+}
+
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.store-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease-expo), box-shadow 0.3s var(--ease-expo),
+    border-color 0.25s ease;
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(200, 30, 43, 0.35);
+}
+
+.store-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.store-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-red-soft);
+  color: var(--color-red);
+  display: grid;
+  place-items: center;
+}
+
+.store-card__uf {
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--color-obsidian);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.store-card__name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-obsidian);
+}
+
+.store-card__city {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+.store-card__meta {
+  margin-top: 1.15rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.store-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.store-card__btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.78rem 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1120px) {
+  .stores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stores-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,44 @@
+:root {
+  /* Brand Palette */
+  --color-red: #C81E2B;
+  --color-red-bright: #E12534;
+  --color-red-dark: #9B1420;
+  --color-red-soft: rgba(200, 30, 43, 0.1);
+  --color-red-glow: rgba(200, 30, 43, 0.35);
+
+  --color-white: #FFFFFF;
+  --color-ivory: #F6F4F0;
+  --color-sand: #ECE8E1;
+  --color-border-light: #E2DDD5;
+
+  --color-obsidian: #0B0B0E;
+  --color-charcoal: #15151A;
+  --color-graphite: #222229;
+  --color-slate: #52525E;
+  --color-muted: #7B7B88;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Depth */
+  --shadow-sm: 0 4px 14px rgba(11, 11, 14, 0.05);
+  --shadow-md: 0 14px 36px rgba(11, 11, 14, 0.08);
+  --shadow-lg: 0 28px 64px rgba(11, 11, 14, 0.14);
+  --shadow-red: 0 16px 38px rgba(200, 30, 43, 0.28);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max: 1320px;
+  --header-height: 80px;
+
+  /* Transitions */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
