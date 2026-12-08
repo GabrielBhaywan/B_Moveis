@@ -364,3 +364,91 @@ a:where(:not(.wp-element-button)) {
 body {
 	overflow-x: hidden;
 }
+
+
+/* Interactive 3D furniture model in the hero */
+.bmoveis-3d-widget > .elementor-widget-container {
+  width: 100%;
+}
+
+.bmoveis-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 43vw, 610px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 52%, #ffffff 0%, #f8f7f6 68%, #f1efee 100%);
+  touch-action: pan-y;
+}
+
+.bmoveis-3d-stage canvas,
+.bmoveis-3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bmoveis-3d-stage canvas {
+  z-index: 1;
+  cursor: grab;
+  outline: none;
+}
+
+.bmoveis-3d-stage canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.bmoveis-3d-fallback {
+  z-index: 0;
+  object-fit: contain;
+}
+
+.bmoveis-3d-stage.is-ready .bmoveis-3d-fallback {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.bmoveis-3d-help {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 14px;
+  padding: 8px 12px;
+  border: 1px solid rgba(230, 35, 55, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #5a4b4d;
+  font-size: 12px;
+  line-height: 1.2;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 767px) {
+  .bmoveis-3d-stage {
+    height: min(112vw, 500px);
+    min-height: 340px;
+    border-radius: 18px;
+  }
+
+  .bmoveis-3d-help {
+    right: 12px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmoveis-3d-stage canvas {
+    cursor: default;
+  }
+}
+
+.bmoveis-3d-stage canvas:focus-visible {
+  outline: 3px solid #e62337;
+  outline-offset: -5px;
+  border-radius: inherit;
+}
