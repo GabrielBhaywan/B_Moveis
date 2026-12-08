@@ -120,6 +120,18 @@
 }
 
 @media (max-width: 640px) {
+  .intro-center {
+    width: 100%;
+    padding-inline: 1.25rem;
+  }
+
+  .intro-tagline {
+    max-width: 100%;
+    font-size: clamp(1rem, 5vw, 1.2rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
   .intro-skip {
     bottom: 1.4rem;
     right: 50%;

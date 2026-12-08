@@ -101,7 +101,7 @@ export function Intro({ isVisible, onComplete }) {
               animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
               transition={{ duration: 1.05, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              <BrandLogo variant="light" size="lg" showSubtitle />
+              <BrandLogo variant="light" size="lg" showSubtitle={!isMobile} />
             </motion.div>
 
             <motion.div
@@ -113,11 +113,11 @@ export function Intro({ isVisible, onComplete }) {
 
             <motion.p
               className="intro-tagline"
-              initial={{ opacity: 0, y: 14, letterSpacing: '0.18em' }}
+              initial={{ opacity: 0, y: 14, letterSpacing: isMobile ? '0.08em' : '0.18em' }}
               animate={{
                 opacity: stage >= 2 ? 1 : 0,
                 y: stage >= 2 ? 0 : 14,
-                letterSpacing: stage >= 2 ? '0.06em' : '0.18em',
+                letterSpacing: stage >= 2 ? (isMobile ? '0.01em' : '0.06em') : (isMobile ? '0.08em' : '0.18em'),
               }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
