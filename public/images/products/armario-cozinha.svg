@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title">
+  <title id="title">Ilustração demonstrativa de armário de cozinha</title>
+  <defs><linearGradient id="wood" x1="0" x2="1"><stop stop-color="#9a704e"/><stop offset=".5" stop-color="#c39a70"/><stop offset="1" stop-color="#8d6749"/></linearGradient></defs>
+  <rect width="800" height="800" fill="#f4f2ee"/><ellipse cx="400" cy="680" rx="255" ry="23" fill="#d9d5cf"/>
+  <rect x="170" y="180" width="460" height="24" rx="5" fill="#303236"/>
+  <rect x="188" y="206" width="424" height="186" rx="8" fill="#e8e5df" stroke="#c5c0b8" stroke-width="5"/>
+  <path d="M329 209v180M470 209v180" stroke="#c5c0b8" stroke-width="5"/><path d="M311 255v74M453 255v74M593 255v74" stroke="#8d8982" stroke-width="7" stroke-linecap="round"/>
+  <rect x="158" y="410" width="484" height="28" rx="6" fill="url(#wood)"/>
+  <rect x="180" y="438" width="440" height="204" rx="5" fill="url(#wood)"/>
+  <path d="M327 441v198M474 441v198" stroke="#76583f" stroke-width="6"/>
+  <rect x="194" y="458" width="118" height="82" rx="4" fill="#eeeae3"/><rect x="341" y="458" width="118" height="82" rx="4" fill="#eeeae3"/><rect x="488" y="458" width="118" height="82" rx="4" fill="#eeeae3"/>
+  <path d="M253 475v47M400 475v47M547 475v47" stroke="#8d8982" stroke-width="6" stroke-linecap="round"/>
+  <rect x="344" y="555" width="112" height="80" rx="4" fill="#303236"/><rect x="353" y="563" width="94" height="61" rx="3" fill="#4a4d50"/><circle cx="400" cy="594" r="27" fill="#1f2124" stroke="#85898b" stroke-width="4"/>
+  <rect x="190" y="648" width="20" height="28" rx="4" fill="#303236"/><rect x="590" y="648" width="20" height="28" rx="4" fill="#303236"/>
+  <text x="400" y="735" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" fill="#77736e">IMAGEM ILUSTRATIVA</text>
+</svg>

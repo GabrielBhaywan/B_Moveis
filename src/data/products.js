@@ -184,7 +184,7 @@ export const PRODUCTS = [
     image: '/images/products/mesa-jantar.jpg',
     gallery: [
       '/images/products/mesa-jantar.jpg',
-      '/images/products/armario-cozinha.jpg',
+      '/images/products/armario-cozinha.svg',
     ],
     shortDescription:
       'Tampo amadeirado espaçoso acompanhado de 6 cadeiras estofadas em grafite.',
@@ -209,9 +209,9 @@ export const PRODUCTS = [
     offerBadge: null,
     isFeatured: false,
     isNew: true,
-    image: '/images/products/armario-cozinha.jpg',
+    image: '/images/products/armario-cozinha.svg',
     gallery: [
-      '/images/products/armario-cozinha.jpg',
+      '/images/products/armario-cozinha.svg',
       '/images/products/mesa-jantar.jpg',
     ],
     shortDescription:
@@ -237,10 +237,9 @@ export const PRODUCTS = [
     offerBadge: 'Oferta Ilustrativa',
     isFeatured: true,
     isNew: true,
-    image: '/images/products/geladeira.jpg',
+    image: '/images/products/geladeira.svg',
     gallery: [
-      '/images/products/geladeira.jpg',
-      '/images/products/fogao.jpg',
+      '/images/products/geladeira.svg',
     ],
     shortDescription:
       'Refrigerador duplex em aço escovado com tecnologia Frost Free e painel moderno.',
@@ -265,10 +264,9 @@ export const PRODUCTS = [
     offerBadge: null,
     isFeatured: false,
     isNew: true,
-    image: '/images/products/fogao.jpg',
+    image: '/images/products/fogao.svg',
     gallery: [
-      '/images/products/fogao.jpg',
-      '/images/products/geladeira.jpg',
+      '/images/products/fogao.svg',
     ],
     shortDescription:
       'Mesa em vidro temperado preto, 5 queimadores e forno com visor amplo.',
@@ -293,10 +291,9 @@ export const PRODUCTS = [
     offerBadge: 'Oferta Ilustrativa',
     isFeatured: false,
     isNew: false,
-    image: '/images/products/lavadora.jpg',
+    image: '/images/products/lavadora.svg',
     gallery: [
-      '/images/products/lavadora.jpg',
-      '/images/products/geladeira.jpg',
+      '/images/products/lavadora.svg',
     ],
     shortDescription:
       'Máquina de lavar com abertura frontal, acabamento titanium e painel digital intuitivo.',

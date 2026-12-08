@@ -1,15 +1,25 @@
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, MessageCircle, Move3d } from 'lucide-react';
-import { HeroSofaScene } from '../../components/Three/HeroSofaScene';
 import { COMPANY } from '../../data/company';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
 import './Hero.css';
 
+const HeroSofaScene = lazy(() =>
+  import('../../components/Three/HeroSofaScene').then((module) => ({ default: module.HeroSofaScene }))
+);
+
 export function Hero() {
   const reducedMotion = useReducedMotion();
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    const timer = window.setTimeout(() => setSceneReady(true), 450);
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion]);
 
   const fadeUp = (delay = 0) =>
     reducedMotion
@@ -70,7 +80,13 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="hero-section__3d-stage">
-            <HeroSofaScene />
+            {sceneReady ? (
+              <Suspense fallback={<HeroScenePlaceholder />}>
+                <HeroSofaScene />
+              </Suspense>
+            ) : (
+              <HeroScenePlaceholder />
+            )}
           </div>
           <div className="hero-section__3d-hint">
             <Move3d size={15} />
@@ -79,5 +95,17 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function HeroScenePlaceholder() {
+  return (
+    <div className="hero-3d-fallback">
+      <img
+        src="/images/products/sofa-boucle.jpg"
+        alt="Sofá demonstrativo B Móveis"
+        className="hero-3d-fallback__img"
+      />
+    </div>
   );
 }

@@ -24,7 +24,7 @@ export const CATEGORIES = [
     id: 'eletrodomesticos',
     name: 'Eletrodomésticos',
     description: 'Geladeiras, fogões e lavadoras modernos para equipar sua casa com eficiência.',
-    image: '/images/products/geladeira.jpg',
+    image: '/images/products/geladeira.svg',
     accent: 'Tecnologia & Eficiência',
   },
   {

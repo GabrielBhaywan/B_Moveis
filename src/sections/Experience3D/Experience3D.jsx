@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Rotate3d, ArrowRight } from 'lucide-react';
-import { ArmchairShowcaseScene } from '../../components/Three/ArmchairShowcaseScene';
 import './Experience3D.css';
+
+const ArmchairShowcaseScene = lazy(() =>
+  import('../../components/Three/ArmchairShowcaseScene').then((module) => ({ default: module.ArmchairShowcaseScene }))
+);
 
 const FINISH_OPTIONS = [
   { id: 'carmim', name: 'Carmim B Móveis', color: '#9B1D2C' },
@@ -13,6 +16,25 @@ const FINISH_OPTIONS = [
 
 export function Experience3D() {
   const [selectedFinish, setSelectedFinish] = useState(FINISH_OPTIONS[0]);
+  const [sceneReady, setSceneReady] = useState(false);
+  const stageRef = useRef(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setSceneReady(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSceneReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '120px' });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="section-padding exp3d-section">
@@ -60,8 +82,14 @@ export function Experience3D() {
             </div>
           </motion.div>
 
-          <div className="exp3d-card__stage">
-            <ArmchairShowcaseScene fabricColor={selectedFinish.color} />
+          <div className="exp3d-card__stage" ref={stageRef}>
+            {sceneReady ? (
+              <Suspense fallback={<ArmchairScenePlaceholder />}>
+                <ArmchairShowcaseScene fabricColor={selectedFinish.color} />
+              </Suspense>
+            ) : (
+              <ArmchairScenePlaceholder />
+            )}
             <div className="exp3d-card__badge">
               <Rotate3d size={15} />
               <span>Gire com o mouse ou toque</span>
@@ -70,5 +98,15 @@ export function Experience3D() {
         </div>
       </div>
     </section>
+  );
+}
+
+function ArmchairScenePlaceholder() {
+  return (
+    <img
+      src="/images/products/poltrona-veludo.jpg"
+      alt="Poltrona demonstrativa B Móveis"
+      style={{ width: '100%', height: '100%', minHeight: '320px', objectFit: 'cover', borderRadius: 'inherit' }}
+    />
   );
 }

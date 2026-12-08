@@ -7,7 +7,7 @@ import { COMPANY } from '../../data/company';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 import './Catalog.css';
 
-export function Catalog() {
+export function Catalog({ offersOnly = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('categoria') || 'todas';
   const initialSearch = searchParams.get('busca') || '';
@@ -15,6 +15,10 @@ export function Catalog() {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [sortBy, setSortBy] = useState('novidades');
+  const productsForPage = useMemo(
+    () => (offersOnly ? PRODUCTS.filter((product) => product.isOffer) : PRODUCTS),
+    [offersOnly]
+  );
 
   useEffect(() => {
     setSelectedCategory(searchParams.get('categoria') || 'todas');
@@ -34,7 +38,7 @@ export function Catalog() {
 
   const filteredProducts = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
-    let list = PRODUCTS.filter((p) => {
+    let list = productsForPage.filter((p) => {
       const matchCat = selectedCategory === 'todas' || p.categoryId === selectedCategory;
       const matchQuery =
         !query ||
@@ -53,14 +57,14 @@ export function Catalog() {
     }
 
     return list;
-  }, [selectedCategory, searchTerm, sortBy]);
+  }, [productsForPage, selectedCategory, searchTerm, sortBy]);
 
   return (
     <main className="page-offset catalog-page">
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Catálogo Demonstrativo</span>
-          <h1 className="display-title page-hero__title">Produtos B Móveis</h1>
+          <span className="eyebrow">{offersOnly ? 'Seleção demonstrativa' : 'Catálogo Demonstrativo'}</span>
+          <h1 className="display-title page-hero__title">{offersOnly ? 'Destaques B Móveis' : 'Produtos B Móveis'}</h1>
           <p className="page-hero__desc">
             Explore nossa seleção demonstrativa de móveis e eletrodomésticos. {COMPANY.priceDisclaimer}
           </p>
@@ -109,7 +113,7 @@ export function Catalog() {
               className={`filter-pill ${selectedCategory === 'todas' ? 'is-active' : ''}`}
               onClick={() => handleCategoryChange('todas')}
             >
-              Todas ({PRODUCTS.length})
+              Todas ({productsForPage.length})
             </button>
             {CATEGORIES.map((cat) => (
               <button

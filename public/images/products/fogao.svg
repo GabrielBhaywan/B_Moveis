@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title">
+  <title id="title">Ilustração demonstrativa de fogão</title>
+  <defs><linearGradient id="steel" x1="0" x2="1"><stop stop-color="#aeb2b6"/><stop offset=".5" stop-color="#f2f2f0"/><stop offset="1" stop-color="#a7aaae"/></linearGradient></defs>
+  <rect width="800" height="800" fill="#f4f2ee"/><ellipse cx="400" cy="690" rx="205" ry="22" fill="#d9d5cf"/>
+  <rect x="230" y="135" width="340" height="528" rx="18" fill="#27292d"/><rect x="244" y="150" width="312" height="495" rx="10" fill="url(#steel)"/>
+  <rect x="258" y="164" width="284" height="65" rx="7" fill="#26282b"/>
+  <g fill="#c7c9ca" stroke="#55585a" stroke-width="5"><circle cx="300" cy="195" r="15"/><circle cx="362" cy="195" r="15"/><circle cx="438" cy="195" r="15"/><circle cx="500" cy="195" r="15"/></g>
+  <rect x="275" y="263" width="250" height="318" rx="12" fill="#25282b"/><rect x="292" y="280" width="216" height="284" rx="7" fill="#383c40"/><rect x="306" y="295" width="188" height="226" rx="4" fill="#17191c"/><path d="M310 470h180" stroke="#6c7073" stroke-width="4"/>
+  <rect x="275" y="599" width="250" height="25" rx="8" fill="#292b2e"/><text x="400" y="748" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" fill="#77736e">IMAGEM ILUSTRATIVA</text>
+</svg>
