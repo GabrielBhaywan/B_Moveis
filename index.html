@@ -1,16 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f7f5" />
-    <meta name="description" content="Conheça a B Móveis, encontre produtos para sua casa e fale com nossa equipe pelo WhatsApp." />
-    <meta property="og:title" content="B Móveis | Móveis e Eletrodomésticos" />
-    <meta property="og:description" content="Sua casa. Seu estilo. Seu conforto." />
-    <title>B Móveis | Móveis e Eletrodomésticos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B Móveis | Móveis e Eletrodomésticos</title>
+  <meta
+    name="description"
+    content="Conheça a B Móveis, encontre produtos para sua casa e fale com nossa equipe pelo WhatsApp."
+  />
+  <meta property="og:title" content="B Móveis | Móveis e Eletrodomésticos" />
+  <meta
+    property="og:description"
+    content="Móveis e eletrodomésticos para transformar cada ambiente da sua casa. Unidades em Carira-SE, Jeremoabo-BA, Pedro Alexandre-BA e Malhada Nova-BA."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/images/bmoveis-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Introdução Cinematográfica 2D (Etapa 1 - Sem 3D/WebGL) -->
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="intro-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="intro-content">
+      <div class="intro-logo-wrap">
+        <img src="./assets/images/bmoveis-logo.png" alt="Logo B Móveis" class="intro-logo" />
+      </div>
+      <p class="intro-phrase">Sua casa. Seu estilo. Seu conforto.</p>
+    </div>
+    <button id="skip-intro-btn" class="intro-skip" type="button" aria-label="Pular introdução">
+      Pular introdução
+    </button>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand-link" aria-label="B Móveis - Página Inicial">
+        <img src="./assets/images/bmoveis-logo.png" alt="B Móveis" class="brand-logo" />
+        <span class="brand-name">B Móveis</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#/" data-route="/">Início</a>
+        <a href="#/catalogo" data-route="/catalogo">Produtos</a>
+        <a href="#/catalogo?focus=categorias" data-route="/categorias">Categorias</a>
+        <a href="#/ofertas" data-route="/ofertas">Ofertas</a>
+        <a href="#/sobre" data-route="/sobre">Sobre nós</a>
+        <a href="#/sobre#lojas" data-route="/lojas">Nossas lojas</a>
+        <a href="#/contato" data-route="/contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="header-search-btn" class="icon-btn" type="button" aria-label="Pesquisar produtos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button id="open-favorites-btn" class="icon-btn badge-btn" type="button" aria-label="Abrir favoritos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="favorites-count" class="badge-count" hidden>0</span>
+        </button>
+
+        <button id="open-cart-btn" class="icon-btn badge-btn" type="button" aria-label="Abrir lista demonstrativa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cart-count" class="badge-count" hidden>0</span>
+        </button>
+
+        <a
+          id="header-whatsapp-btn"
+          href="https://wa.me/557988760020?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20produtos%20da%20B%20M%C3%B3veis."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm hide-mobile"
+        >
+          WhatsApp
+        </a>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Abrir menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div id="mobile-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel drawer-left" aria-label="Menu móvel">
+      <div class="drawer-header">
+        <span class="brand-name">B Móveis</span>
+        <button class="icon-btn" type="button" data-close-drawer aria-label="Fechar menu">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#/" data-close-drawer>Início</a>
+        <a href="#/catalogo" data-close-drawer>Produtos</a>
+        <a href="#/ofertas" data-close-drawer>Ofertas</a>
+        <a href="#/sobre" data-close-drawer>Sobre nós</a>
+        <a href="#/sobre#lojas" data-close-drawer>Nossas lojas</a>
+        <a href="#/contato" data-close-drawer>Contato</a>
+      </nav>
+      <div class="drawer-footer">
+        <a
+          href="https://wa.me/557988760020?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20produtos%20da%20B%20M%C3%B3veis."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-full"
+        >
+          Falar no WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de Pesquisa Rápida -->
+  <div id="search-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-search></div>
+    <div class="modal-dialog" role="dialog" aria-label="Pesquisar produtos">
+      <div class="modal-header">
+        <h3>Pesquisar no catálogo</h3>
+        <button class="icon-btn" type="button" data-close-search aria-label="Fechar pesquisa">&times;</button>
+      </div>
+      <form id="quick-search-form" class="search-form">
+        <input
+          id="quick-search-input"
+          type="search"
+          placeholder="Ex.: Sofá, Guarda-roupa, Mesa..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+      <div id="quick-search-results" class="quick-results"></div>
+    </div>
+  </div>
+
+  <!-- Drawer de Favoritos -->
+  <div id="favorites-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-favorites></div>
+    <aside class="drawer-panel drawer-right" aria-label="Favoritos">
+      <div class="drawer-header">
+        <h3>Seus Favoritos</h3>
+        <button class="icon-btn" type="button" data-close-favorites aria-label="Fechar favoritos">&times;</button>
+      </div>
+      <div id="favorites-list" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Drawer de Carrinho Demonstrativo -->
+  <div id="cart-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside class="drawer-panel drawer-right" aria-label="Carrinho demonstrativo">
+      <div class="drawer-header">
+        <h3>Lista Demonstrativa</h3>
+        <button class="icon-btn" type="button" data-close-cart aria-label="Fechar lista">&times;</button>
+      </div>
+      <p class="drawer-notice">
+        Simulação demonstrativa sem pagamento ou checkout real. Preços ilustrativos sujeitos à confirmação.
+      </p>
+      <div id="cart-list" class="drawer-body"></div>
+      <div id="cart-footer" class="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main id="app-root" tabindex="-1"></main>
+
+  <!-- Rodapé -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Botão Flutuante de WhatsApp -->
+  <a
+    href="https://wa.me/557988760020?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20produtos%20da%20B%20M%C3%B3veis."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Falar com a B Móveis no WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.5.078-1.141.109-1.844-.109-.438-.141-.984-.328-1.688-.641-2.938-1.266-4.859-4.25-5.016-4.453-.141-.203-1.203-1.594-1.203-3.047 0-1.453.766-2.172 1.031-2.469.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .422-.063.656.516.25.594.844 2.063.922 2.219.078.156.125.344.016.547-.094.203-.156.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.297.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.422 1.5.297.141.484.125.656-.078.188-.203.766-.891.969-1.203.203-.297.406-.25.688-.141.281.094 1.781.844 2.078 1 .297.141.5.219.578.344.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </a>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
 </html>
